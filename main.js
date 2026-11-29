@@ -7,6 +7,7 @@ let score = 0;             // 点数
 function resetGame() {
   resetPlayer();
   resetEnemies();
+  resetBars();               // ９-５
   score = 0;
 }
 // 始める：最初の値に戻してから、プレイ中にする
@@ -45,6 +46,8 @@ function update(dt) {
   spawnEnemies(dt);
   updateEnemies(dt);
   collideWithEnemies(prevBottom);
+  updateBars(dt);           // ９-５
+  collideWithBars();        // ９-５
   if (player.hp <= 0) {
     gameState = "gameover";
   }
@@ -81,6 +84,7 @@ function draw() {
     return;                 // タイトルでは、敵とプレイヤーは描かない
   }
   drawEnemies();
+  drawBars();               // ９-５
   drawPlayer();
   drawHud();
   if (gameState === "pause") {
