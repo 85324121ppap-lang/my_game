@@ -8,8 +8,10 @@ const FALL_GRAVITY_RATE = 2;  // 落ちるときは、重力を何倍にする�
 const MAX_HP = 1;             // HP の最大
 const HIT_TIME = 1;           // 当たってから、当たらない時間（秒）
 
-const player = { x: 80, y: 20, w: 32, h: 32, …（今までの値）…, hp: MAX_HP, hitTimer: 0, aim: 0 };
+const player = {x: 80,y: 20,w: 32,h: 32,vx: 0,vy: 0,isGrounded: false,jumpsLeft: MAX_JUMPS,facing: 1,state: "idle",frameIndex: 0,frameTimer: 0,hp: MAX_HP,hitTimer: 0,aim: 0};
 // コマを並べた画像（1コマ 32×32）
+function resetPlayer() {player.x = 80;player.y = 20;player.vx = 0;player.vy = 0;player.isGrounded = false;player.jumpsLeft = MAX_JUMPS;player.facing = 1;player.state = "idle";player.frameIndex = 0;player.frameTimer = 0;player.hp = MAX_HP;player.hitTimer = 0;}
+
 const playerImg = new Image();
 playerImg.src = "7-3_bird.png";
 const FRAME_SIZE = 32;    // 1コマの大きさ
