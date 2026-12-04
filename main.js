@@ -8,6 +8,7 @@ function resetGame() {
   resetPlayer();
   resetEnemies();
   resetBars();               // ９-５
+  resetShield();
   score = 0;
 }
 // 始める：最初の値に戻してから、プレイ中にする
@@ -43,6 +44,10 @@ function update(dt) {
   }
   const prevBottom = player.y + player.h;
   updatePlayer(dt);
+  
+  updateShield(dt);              // ★ 盾を回す
+  collideShieldWithEnemies();    // ★ 盾と敵の当たり判定（先に倒す！）
+
   spawnEnemies(dt);
   updateEnemies(dt);
   collideWithEnemies(prevBottom);
@@ -86,6 +91,7 @@ function draw() {
   drawEnemies();
   drawBars();               // ９-５
   drawPlayer();
+  drawShield();
   drawCannon();             // ９-６
   drawHud();
   if (gameState === "pause") {
