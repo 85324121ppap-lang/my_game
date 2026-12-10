@@ -1,4 +1,7 @@
 // 弾：作る・入れる・動かす・描く（足すものの形）（１０-５）
+// 持つもの：createBullet・bullets・shootTimer・resetBullets
+// 毎回どう変えるか：shoot・updateBullets・collideBullets
+// どう描くか：drawBullets
 
 const BULLET_SPEED = 500;     // 弾の速さ（px/秒）
 const BULLET_SIZE = 8;

@@ -28,7 +28,8 @@ const ANIMS = {
 const keys = {};
 document.addEventListener("keydown", (e) => {
   keys[e.code] = true;
-  if (e.code === "Space" && player.jumpsLeft > 0) {
+  // Wキー または スペースキー でジャンプ
+  if ((e.code === "KeyW" || e.code === "Space") && player.jumpsLeft > 0) {
     player.vy = -JUMP_SPEED;
     player.jumpsLeft = player.jumpsLeft - 1;
   }
@@ -67,10 +68,12 @@ function decideState() {
 function updatePlayer(dt) {
   // 横の速さをキーで決める → 速さが位置を変える（５-４と同じ形）
   player.vx = 0;
-  if (keys["ArrowRight"]) {
+  // Dキー または 右矢印キー で右へ移動
+  if (keys["KeyD"] || keys["ArrowRight"]) {
     player.vx = MOVE_SPEED;
   }
-  if (keys["ArrowLeft"]) {
+  // Aキー または 左矢印キー で左へ移動
+  if (keys["KeyA"] || keys["ArrowLeft"]) {
     player.vx = -MOVE_SPEED;
   }
   player.x = player.x + player.vx * dt;
