@@ -3,9 +3,10 @@
 // 毎回どう変えるか：shoot・updateBullets・collideBullets
 // どう描くか：drawBullets
 
-const BULLET_SPEED = 500;     // 弾の速さ（px/秒）
+const BULLET_SPEED = 500; // 弾の速さ（px/秒）
 const BULLET_SIZE = 8;
-const SHOOT_TIME = 0.25;      // 次に撃てるまでの時間（秒）
+const SHOOT_TIME = 0.25;  // 次に撃てるまでの時間（秒）
+const BULLET_GRAVITY = 800;
 
 // ① 作る：中心の位置と、向き（角度）から弾を作る
 function createBullet(cx, cy, angle) {
@@ -14,7 +15,7 @@ function createBullet(cx, cy, angle) {
     y: cy - BULLET_SIZE / 2,
     w: BULLET_SIZE,
     h: BULLET_SIZE,
-    vx: Math.cos(angle) * BULLET_SPEED,   // 向き（長さ1）× 速さ
+    vx: Math.cos(angle) * BULLET_SPEED, // 向き（長さ1）× 速さ
     vy: Math.sin(angle) * BULLET_SPEED,
     alive: true
   };
@@ -22,7 +23,7 @@ function createBullet(cx, cy, angle) {
 
 // ② 入れる
 let bullets = [];
-let shootTimer = 0;   // 次に撃てるまでの残り時間（タイマーの形・続ける）
+let shootTimer = 0; // 次に撃てるまでの残り時間（タイマーの形・続ける）
 
 // 最初の値（★ main.js の resetGame から呼ばれる）
 function resetBullets() {
@@ -37,7 +38,7 @@ function shoot() {
   }
   const pcx = player.x + player.w / 2;
   const pcy = player.y + player.h / 2;
-  const tipX = pcx + Math.cos(player.aim) * 28;   // 砲身の先（９-６の長さ 28）
+  const tipX = pcx + Math.cos(player.aim) * 28; // 砲身の先（９-６の長さ 28）
   const tipY = pcy + Math.sin(player.aim) * 28;
   bullets.push(createBullet(tipX, tipY, player.aim));
   shootTimer = SHOOT_TIME;
@@ -56,28 +57,33 @@ function updateBullets(dt) {
     shootTimer = shootTimer - dt;
   }
   for (const b of bullets) {
+    b.vy = b.vy + BULLET_GRAVITY * dt;
+
     b.x = b.x + b.vx * dt;
     b.y = b.y + b.vy * dt;
+
     if (b.x < -20 || b.x > canvas.width + 20 || b.y < -20 || b.y > canvas.height + 20) {
-      b.alive = false;   // 画面の外
+      b.alive = false; // 画面の外
     }
   }
   bullets = bullets.filter((b) => b.alive);
 }
 
- 
 // 弾が敵に当たったら、両方を消して点数
 function collideBullets() {
   for (const b of bullets) {
     for (const enemy of enemies) {
       if (b.alive && enemy.alive && aabb(b, enemy)) {
         b.alive = false;
-        enemy.alive = false;     // ★ enemy.js の敵を書き換える
-        score = score + 1;       // ★ main.js の値を書き換える
+        enemy.alive = false;
+        score = score + 1;
+        if (EFFECTS.sparks) {
+          addSparks(enemy.x + enemy.w / 2, enemy.y + enemy.h / 2);
+        }
       }
     }
   }
-  enemies = enemies.filter((enemy) => enemy.alive);   // ★ enemy.js の配列を書き換える（消えた弾は、次の updateBullets で外れる）
+  enemies = enemies.filter((enemy) => enemy.alive); // ★ enemy.js の配列を書き換える（消えた弾は、次の updateBullets で外れる）
 }
 
 // ④ 描く

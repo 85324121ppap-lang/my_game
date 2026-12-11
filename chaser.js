@@ -22,6 +22,7 @@ function resetChasers() {
 function updateChasers(dt) {
   const pcx = player.x + player.w / 2;
   const pcy = player.y + player.h / 2;
+  for (const c of chasers) {
     // 敵の中心からプレイヤーの中心への差 dx・dy を出す（敵の中心は c.x + c.w / 2・c.y + c.h / 2）
     const dx = pcx - (c.x + c.w / 2);
     const dy = pcy - (c.y + c.h / 2);
@@ -35,6 +36,7 @@ function updateChasers(dt) {
       c.x = c.x + dx / dist * CHASE_SPEED * dt;
       c.y = c.y + dy / dist * CHASE_SPEED * dt;
     }
+  }
 }
 
 // 当たったら HP を減らす（８-１と同じ）

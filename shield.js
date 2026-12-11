@@ -48,6 +48,9 @@ function collideShieldWithEnemies() {
       if (aabb(shield, enemy)) {
         enemy.alive = false;      // 敵を倒すフラグを立てる
         score = score + 100;      // （おまけ）倒したらスコアを足す
+        if (EFFECTS.sparks) {
+          addSparks(enemy.x + enemy.w / 2, enemy.y + enemy.h / 2);
+        }
       }
     }
   }
