@@ -64,6 +64,13 @@ function update(dt) {
   if (player.hp <= 0) {
     gameState = "gameover";
   }
+  // ゴールの場所 goal を、goalOf() で出す（１１-６）
+  const goal = goalOf();
+  // もし goal があって、プレイヤーと goal が重なっていれば（aabb）
+  if (goal && aabb(player, goal)) {
+    // gameState を "clear" にする
+    gameState = "clear";
+  }
 }
 
 // 画面のまん中に文字を書く
