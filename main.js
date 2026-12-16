@@ -47,7 +47,7 @@ function update(dt) {
   }
   const prevBottom = player.y + player.h;
   updatePlayer(dt);
-  
+  updateCamera();
   updateShield(dt);              // ★ 盾を回す
   collideShieldWithEnemies();    // ★ 盾と敵の当たり判定（先に倒す！）
 
@@ -90,20 +90,25 @@ function drawHud() {
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+ 
+  ctx.save();                    // ここから下は、ステージの位置で描く（１１-５）
+  ctx.translate(-camera.x, 0);
   drawStage();
-  if (gameState === "title") {
-    drawMessage("my game", "Enter で始める");
-    drawAim()
-    return;                 // タイトルでは、敵とプレイヤーは描かない
+  if (gameState !== "title") {
+    drawEnemies();
+    drawBars();               // ９-５
+    drawChasers();            // １０-６
+    drawPlayer();
+    drawCannon();             // ９-６
+    drawBullets();            // １０-５
   }
-  drawEnemies();
-  drawBars();               // ９-５
-  drawPlayer();
-  drawShield();
-  drawCannon();             // ９-６
-  drawBullets();
-  drawChasers();
-  drawEffects();
+  ctx.restore();                 // ここから下は、画面の位置で描く（１１-５）
+ 
+  if (gameState === "title") {
+    drawMessage("my game", "Enter かクリックで始める");
+    drawAim();
+    return;
+  }
   drawHud();
   if (gameState === "pause") {
     drawMessage("PAUSE", "P でつづける");
