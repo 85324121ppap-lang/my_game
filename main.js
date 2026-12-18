@@ -61,6 +61,11 @@ function update(dt) {
   // updateChasers(dt);
   // collideWithChasers();     // １０-６
   updateEffects(dt);
+  
+  if (player.y > canvas.height) {
+    player.hp = 0;
+  }
+  
   if (player.hp <= 0) {
     gameState = "gameover";
   }
@@ -70,6 +75,8 @@ function update(dt) {
   if (goal && aabb(player, goal)) {
     // gameState を "clear" にする
     gameState = "clear";
+    
+    
   }
 }
 
