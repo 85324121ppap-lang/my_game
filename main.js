@@ -6,10 +6,10 @@ let score = 0;             // 点数
 // ゲームを最初の値に戻す（後から足す値も、ここに足す）
 function resetGame() {
   resetPlayer();
-  resetEnemies();
+//  resetEnemies();
   resetBars();               // ９-５
   resetBullets();
-  resetChasers();
+//  resetChasers();
   resetShield();
   resetEffects();
   score = 0;
@@ -51,15 +51,15 @@ function update(dt) {
   updateShield(dt);              // ★ 盾を回す
   collideShieldWithEnemies();    // ★ 盾と敵の当たり判定（先に倒す！）
 
-  spawnEnemies(dt);
-  updateEnemies(dt);
-  collideWithEnemies(prevBottom);
+  // spawnEnemies(dt);
+  // updateEnemies(dt);
+  // collideWithEnemies(prevBottom);
   updateBars(dt);           // ９-５
   collideWithBars();        // ９-５
   updateBullets(dt);
   collideBullets();
-  updateChasers(dt);
-  collideWithChasers();     // １０-６
+  // updateChasers(dt);
+  // collideWithChasers();     // １０-６
   updateEffects(dt);
   if (player.hp <= 0) {
     gameState = "gameover";
@@ -102,9 +102,9 @@ function draw() {
   ctx.translate(-camera.x, 0);
   drawStage();
   if (gameState !== "title") {
-    drawEnemies();
+    // drawEnemies();
     drawBars();               // ９-５
-    drawChasers();            // １０-６
+    // drawChasers();            // １０-６
     drawPlayer();
     drawCannon();             // ９-６
     drawBullets();            // １０-５
