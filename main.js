@@ -1,6 +1,6 @@
 // 全体の流れ：ゲームの状態を見て、動かす・描く
 
-let gameState = "title";   // ゲーム全体の状態："title"・"play"・"pause"・"gameover"
+let gameState = "title";
 let score = 0;             // 点数
 
 // ゲームを最初の値に戻す（後から足す値も、ここに足す）
@@ -22,8 +22,8 @@ function startGame() {
 
 // ゲーム全体のキーボードイベント処理
 document.addEventListener("keydown", (e) => {
-  if (e.code === "Enter" && (gameState === "title" || gameState === "gameover")) {
-    startGame();
+if (e.code === "Enter" && (gameState === "title" || gameState === "gameover" || gameState === "clear")) {
+  startGame();
   }
   if (e.code === "KeyP") {
     if (gameState === "play") {
@@ -108,6 +108,8 @@ function draw() {
     drawPlayer();
     drawCannon();             // ９-６
     drawBullets();            // １０-５
+    drawShield();          
+    drawEffects();            
   }
   ctx.restore();                 // ここから下は、画面の位置で描く（１１-５）
  
@@ -122,6 +124,10 @@ function draw() {
   }
   if (gameState === "gameover") {
     drawMessage("GAME OVER", "SCORE " + score + "　Enter でもう一度");
+  }
+
+  if (gameState === "clear") {
+    drawMessage("STAGE CLEAR", "SCORE " + score + "　Enter かクリックでもう一度");   // １１-６
   }
   drawAim()
 }
